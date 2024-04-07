@@ -1,0 +1,11 @@
+logical/dma350
+logical/SMC
+logical/nic400_millisoc_expansion
+logical/shared
+verif/cocotb/sim_build
+verif/cocotb/__pycache__
+verif/cocotb/*.vstf
+verif/cocotb/*.wlf
+verif/cocotb/transcript
+verif/cocotb/results.xml
+verif/cocotb/*.ini
