@@ -9,4 +9,4 @@
 # Copyright � 2021-4, SoC Labs (www.soclabs.org)
 #-----------------------------------------------------------------------------
 
-export SOCLABS_MILLISOC_EXP_DIR=$(pwd)
+export SOCLABS_MILLISOC_EXP_TECH_DIR=$(pwd)
