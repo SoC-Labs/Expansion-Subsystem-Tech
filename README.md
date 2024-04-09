@@ -6,14 +6,15 @@ The purpose of this subsystem is deliver high bandwidth data to and from your ha
 
 ## Pre-requisites
 You will need the following IP from Arm, all available through Arm Academic Access (AAA)
-    -   DMA-350
-    -   BP301
-    -   NIC400
+
+-   DMA-350
+-   BP301
+-   NIC400
 
 You will also need installed
-    -   Socrates
-    -   CocoTB
-    -   A simulator (e.g. QuestaSim, VCS, xelium)
+-   Socrates
+-   CocoTB
+-   A simulator (e.g. QuestaSim, VCS, xelium)
 
 For FPGA development you will need a Vivado installation
 
