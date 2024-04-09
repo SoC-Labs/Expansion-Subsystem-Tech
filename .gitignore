@@ -9,3 +9,5 @@ verif/cocotb/*.wlf
 verif/cocotb/transcript
 verif/cocotb/results.xml
 verif/cocotb/*.ini
+
+imp

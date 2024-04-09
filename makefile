@@ -7,7 +7,7 @@
 #
 # David Flynn (d.w.flynn@soton.ac.uk)
 # Daniel Newbrook (d.newbrook@soton.ac.uk)
-# Copyright (C) 2021-3, SoC Labs (www.soclabs.org)
+# Copyright (C) 2021-4, SoC Labs (www.soclabs.org)
 #-----------------------------------------------------------------------------
 
 include ./flows/makefile.simulate
@@ -17,11 +17,11 @@ build_dma350:
 build_sie300_sram_ctrl:
 	@$(SIE300_IP_LOGICAL_DIR)/generate --config ./socrates/BP301_SRAM/config/SRAM_ctrl.yaml --output ./logical/SMC
 build_nic400:
-	socrates_cli --project millisoc_expansion -data ../ --flow build.configured.component configuredComponentName=nic400_millisoc_expansion
+	socrates_cli --project millisoc_expansion_tech -data ../ --flow build.configured.component configuredComponentName=nic400_millisoc_expansion
 build_ip: build_dma350 build_sie300_sram_ctrl build_nic400
 
 make_project:
-	socrates_cli --project millisoc_expansion -data ../ --flow AddNewProject
+	socrates_cli --project millisoc_expansion_tech -data ../ --flow AddNewProject
 
 first_time_setup: make_project build_ip
 

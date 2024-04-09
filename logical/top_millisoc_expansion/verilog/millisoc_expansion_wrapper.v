@@ -1,4 +1,20 @@
+//-----------------------------------------------------------------------------
+// MilliSoC Expansion Wrapper
+// A joint work commissioned on behalf of SoC Labs, under Arm Academic Access license.
+//
+// Contributors
+//
+// Daniel Newbrook (d.newbrook@soton.ac.uk)
+// 
+// Copyright � 2021-4, SoC Labs (www.soclabs.org)
+//-----------------------------------------------------------------------------
+// Modules instantiated:
+//  ada_top_sldma350
+//  expansion_region
+//  SRAM_wrapper
+//  nic400_millisoc_expansion
 `timescale 1ns/1ps
+
 
 module millisoc_expansion_wrapper(
     input wire          sys_clk,

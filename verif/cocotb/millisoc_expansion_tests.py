@@ -1,3 +1,21 @@
+#-----------------------------------------------------------------------------
+# MilliSoC Expansion cocoTB script
+# A joint work commissioned on behalf of SoC Labs, under Arm Academic Access license.
+#
+# Contributors
+#
+# Daniel Newbrook (d.newbrook@soton.ac.uk)
+# 
+# Copyright � 2021-4, SoC Labs (www.soclabs.org)
+#-----------------------------------------------------------------------------
+# CocoTB Testcases:
+#   SRAM_0_test_write
+#   SRAM_0_test_write_words
+#   SRAM_1_test_write
+#   SRAM_1_test_write_words
+#   DMA350_detect
+#   DMA350_basic_transfer
+
 import itertools
 import logging
 import os
