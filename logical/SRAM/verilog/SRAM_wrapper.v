@@ -1,5 +1,5 @@
 //-----------------------------------------------------------------------------
-// MilliSoC SRAM Wrapper
+// Expansion Subsystem SRAM Wrapper
 // A joint work commissioned on behalf of SoC Labs, under Arm Academic Access license.
 //
 // Contributors
@@ -9,7 +9,7 @@
 // Copyright � 2021-4, SoC Labs (www.soclabs.org)
 //-----------------------------------------------------------------------------
 // Modules instantiated:
-//  sie300_axi5_sram_ctrl_millisoc_exp
+//  sie300_axi5_sram_ctrl_expansion_subsystem
 //  SRAM
 
 module SRAM_wrapper(
@@ -81,7 +81,7 @@ wire [127:0]    memq;
 wire            memcen;
 wire [15:0]     memwen;
 
-sie300_axi5_sram_ctrl_millisoc_exp u_SMC(
+sie300_axi5_sram_ctrl_expansion_subsystem u_SMC(
     .aclk(ACLK),
     .aresetn(ARESETn),
     .awvalid_s(AWVALID),

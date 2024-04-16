@@ -1,5 +1,5 @@
 #-----------------------------------------------------------------------------
-# MilliSoC Expansion cocoTB script
+# Expansion Subsystem cocoTB script
 # A joint work commissioned on behalf of SoC Labs, under Arm Academic Access license.
 #
 # Contributors

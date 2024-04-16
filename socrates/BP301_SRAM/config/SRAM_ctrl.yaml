@@ -42,7 +42,7 @@ COMPONENT: sie300_axi5_sram_ctrl
 #     Each unifiqued element and top is suffixed with
 #     _${CONFIG_NAME}
 #
-CONFIG_NAME: millisoc_exp
+CONFIG_NAME: expansion_subsystem
 
 
 #

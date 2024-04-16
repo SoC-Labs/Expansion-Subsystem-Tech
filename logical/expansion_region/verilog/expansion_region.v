@@ -1,5 +1,5 @@
 //-----------------------------------------------------------------------------
-// MilliSoC Expansion Region
+// Expansion Subsystem Expansion Region
 // A joint work commissioned on behalf of SoC Labs, under Arm Academic Access license.
 //
 // Contributors

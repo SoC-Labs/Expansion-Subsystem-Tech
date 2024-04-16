@@ -1,5 +1,5 @@
 //-----------------------------------------------------------------------------
-// MilliSoC Expansion Wrapper
+// Expansion Subsystem Wrapper
 // A joint work commissioned on behalf of SoC Labs, under Arm Academic Access license.
 //
 // Contributors
@@ -12,11 +12,11 @@
 //  ada_top_sldma350
 //  expansion_region
 //  SRAM_wrapper
-//  nic400_millisoc_expansion
+//  nic400_expansion_subsystem
 `timescale 1ns/1ps
 
 
-module millisoc_expansion_wrapper(
+module expansion_subsystem_wrapper(
     input wire          sys_clk,
     input wire          resetn,
     input wire          exp_clk,
@@ -649,9 +649,9 @@ SRAM_wrapper u_EXP_SRAM_1(
 );
 
 
-// NIC 400 Bus for millisoc expansion instatiation
+// NIC 400 Bus for expansion subsystem instatiation
 
-nic400_millisoc_expansion u_nic400_millisoc_expansion(
+nic400_expansion_subsystem u_nic400_expansion_subsystem(
   .AWID_AXI_EXPANSION(AWID_AXI_EXPANSION),
   .AWADDR_AXI_EXPANSION(AWADDR_AXI_EXPANSION),
   .AWLEN_AXI_EXPANSION(AWLEN_AXI_EXPANSION),

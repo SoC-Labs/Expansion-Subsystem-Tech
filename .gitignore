@@ -3,7 +3,7 @@
 
 logical/dma350
 logical/SMC
-logical/nic400_millisoc_expansion
+logical/nic400_expansion_subsystem
 logical/shared
 
 verif/cocotb/sim_build

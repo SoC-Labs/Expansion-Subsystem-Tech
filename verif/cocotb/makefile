@@ -27,11 +27,11 @@ GUI ?= 0
 COCOTB_HDL_TIMEUNIT = 1ns
 COCOTB_HDL_TIMEPRECISION = 1ns
 
-DUT      = millisoc_expansion_wrapper
-TOPLEVEL = millisoc_expansion_wrapper
-MODULE   = millisoc_expansion_tests
+DUT      = expansion_subsystem_wrapper
+TOPLEVEL = expansion_subsystem_wrapper
+MODULE   = expansion_subsystem_tests
 
-VERILOG_SOURCES += ../../logical/top_millisoc_expansion/verilog/millisoc_expansion_wrapper.v
+VERILOG_SOURCES += ../../logical/top_expansion_subsystem/verilog/expansion_subsystem_wrapper.v
 
 
 ifeq ($(SIM), icarus)
@@ -52,7 +52,7 @@ else ifeq ($(SIM), verilator)
 		COMPILE_ARGS += --trace-fst
 	endif
 endif
-include $(SOCLABS_MILLISOC_EXP_DIR)/flist/millisoc_expansion_cocotb.flist
+include $(SOCLABS_EXP_SUBSYSTEM_TECH_DIR)/flist/expansion_subsystem_cocotb.flist
 include $(shell cocotb-config --makefiles)/Makefile.sim
 
 iverilog_dump.v:

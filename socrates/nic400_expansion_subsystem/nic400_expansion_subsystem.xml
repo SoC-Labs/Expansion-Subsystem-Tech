@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ConfiguredComponent>
-  <Name>nic400_millisoc_expansion</Name>
-  <Suffix>millisoc_expansion</Suffix>
+  <Name>nic400_expansion_subsystem</Name>
+  <Suffix>expansion_subsystem</Suffix>
   <ConfigurableComponentRef>
     <Vendor>arm.com</Vendor>
     <Library>CoreLink</Library>
