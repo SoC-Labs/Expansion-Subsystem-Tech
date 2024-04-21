@@ -29,13 +29,14 @@ from cocotb.clock import Clock
 from cocotb.triggers import RisingEdge, Timer, ClockCycles
 from cocotb.regression import TestFactory
 
-from cocotbext.axi import AxiBus, AxiMaster, AxiBurstType, AxiSlave
+from cocotbext.axi import AxiBus, AxiMaster, AxiRam, AxiBurstType, AxiSlave
 
 
 SRAM_0_BASE_ADDR = 0x60000000
 SRAM_1_BASE_ADDR = 0x60040000
 SRAM_0_BASE_ADDR_HI = 0x68000000
 SRAM_1_BASE_ADDR_HI = 0x68040000
+EXT_SRAM_BASE_ADDR = 0x00000000
 
 class TB:
     def __init__(self,dut):
@@ -47,17 +48,24 @@ class TB:
         cocotb.start_soon(Clock(dut.sys_clk, 1.25, units="ns").start())
         cocotb.start_soon(Clock(dut.exp_clk, 1, units="ns").start())
         self.axi_master = AxiMaster(AxiBus.from_prefix(dut,"AXI_EXP_SS"), dut.sys_clk, dut.resetn, reset_active_level=False)
-        self.axi_slave = AxiSlave(AxiBus.from_prefix(dut,"AXI_SYS"), dut.sys_clk, dut.expresetn, reset_active_level=False)
+        self.axi_ram= AxiRam(AxiBus.from_prefix(dut,"AXI_SYS"), dut.sys_clk, dut.expresetn, reset_active_level=False, size=2**32)
+        self.axi_ram.write_if.log.setLevel(logging.DEBUG)
+        self.axi_ram.read_if.log.setLevel(logging.DEBUG)
     def set_idle_generator(self, generator=None):
         if generator:
             self.axi_master.write_if.aw_channel.set_pause_generator(generator())
             self.axi_master.write_if.w_channel.set_pause_generator(generator())
             self.axi_master.read_if.ar_channel.set_pause_generator(generator())
+            self.axi_ram.write_if.b_channel.set_pause_generator(generator())
+            self.axi_ram.read_if.r_channel.set_pause_generator(generator())
 
     def set_backpressure_generator(self, generator=None):
         if generator:
             self.axi_master.write_if.b_channel.set_pause_generator(generator())
             self.axi_master.read_if.r_channel.set_pause_generator(generator())
+            self.axi_ram.write_if.aw_channel.set_pause_generator(generator())
+            self.axi_ram.write_if.w_channel.set_pause_generator(generator())
+            self.axi_ram.read_if.ar_channel.set_pause_generator(generator())
 
     async def cycle_reset(self):
         self.dut.resetn.setimmediatevalue(1)
@@ -108,6 +116,27 @@ async def init_sram_random(dut, tb, base_addr):
     await tb.axi_master.write(base_addr+10240, data)
     await tb.axi_master.write(base_addr+12288, data)
     await tb.axi_master.write(base_addr+14336, data)
+
+    await RisingEdge(dut.sys_clk)
+
+async def init_ext_sram_random(dut, tb, base_addr):
+    data = random.bytes(2048)
+    tb.axi_ram.write(base_addr, data)
+    tb.axi_ram.write(base_addr+2048, data)
+    tb.axi_ram.write(base_addr+4096, data)
+    tb.axi_ram.write(base_addr+6144, data)
+    tb.axi_ram.write(base_addr+8192, data)
+    tb.axi_ram.write(base_addr+10240, data)
+    tb.axi_ram.write(base_addr+12288, data)
+    tb.axi_ram.write(base_addr+14336, data)
+
+    await RisingEdge(dut.sys_clk)
+
+
+async def init_sram_incr(dut, tb, base_addr):
+    data = bytearray(range(256))
+    for i in range(64):
+        await tb.axi_master.write(base_addr+i*256, data)
 
     await RisingEdge(dut.sys_clk)
 
@@ -283,4 +312,72 @@ async def DMA350_basic_transfer(dut, idle_inserter=None, backpressure_inserter=N
     tb.log.info("Average no of clocks per transaction = " + str(n_cycles))
     bandwidth = 128*transactions/(tend-tstart)
     tb.log.info("Bandwidth of DMA transfer = " + str(bandwidth) + " Gbps")
+
+
+@cocotb.test()
+async def DMA350_to_external_SRAM(dut, idle_inserter=None, backpressure_inserter=None, size=None):
+    transactions = 0x1FF
+    tb = TB(dut)
+    await tb.cycle_reset()
+    await RisingEdge(dut.sys_clk)
+    await RisingEdge(dut.sys_clk)
+    await init_sram_random(dut, tb, SRAM_0_BASE_ADDR)
+    await dma350.AdaSetSourceAddress(dut, tb, 0, SRAM_0_BASE_ADDR)
+    await dma350.AdaSetDestAddress(dut, tb, 0, EXT_SRAM_BASE_ADDR)
+    await dma350.AdaSetTranSize(dut, tb, 0, transactions, transactions)
+    await dma350.AdaSetChControl(dut, tb, 0, dma350_regtype.TRANSIZE_type.bits128, 15, dma350_regtype.XYTYPE_type.cont, dma350_regtype.XYTYPE_type.dis, 0, 0, 0, 0, 0, 0, 0, 0)
+    await dma350.AdaSetIntrEn(dut, tb, 0, 0x1, 0x1, 0x0, 0x0, 0x0, 0x0, 0x0)
+    await dma350.AdaSetChDESTRANSCFG(dut, tb, 0, 0x4, 0x4, 0x0, 0x1, 0x0, 0xF)
+    await dma350.AdaSetChSRCTRANSCFG(dut, tb, 0, 0x4, 0x4, 0x0, 0x1, 0x0, 0xF)
+    await dma350.AdaSetChXADDRINC(dut, tb, 0, 0x1, 0x1)
+    await dma350.AdaGetIntrEn(dut, tb, 0)
+    tstart=cocotb.utils.get_sim_time('ns')
+    await dma350.AdaEnable(dut, tb, 0)
+    tb.log.info("DMA Transfer started")
+    ch_enabled = 1
+    while ch_enabled == 1:
+        ch_enabled = dut.u_DMA350.ch_enabled.value
+        await ClockCycles(dut.sys_clk, 1)
+    tb.log.info("DMA Transfer finished")
+    tend = cocotb.utils.get_sim_time('ns')
+    ch_stat = await dma350.AdaGetStatus(dut, tb, 0)
+    n_cycles = (tend-tstart)/(transactions)
+    tb.log.info("Tstart: " + str(tstart) + " Tend: " + str(tend))
+    tb.log.info("Average no of clocks per transaction = " + str(n_cycles))
+    bandwidth = 128*transactions/(tend-tstart)
+    tb.log.info("Bandwidth of DMA transfer = " + str(bandwidth) + " Gbps")
+
+@cocotb.test()
+async def DMA350_from_external_SRAM(dut, idle_inserter=None, backpressure_inserter=None, size=None):
+    transactions = 0x1FF
+    tb = TB(dut)
+    await tb.cycle_reset()
+    await RisingEdge(dut.sys_clk)
+    await RisingEdge(dut.sys_clk)
+    await init_ext_sram_random(dut, tb, EXT_SRAM_BASE_ADDR)
+    await dma350.AdaSetSourceAddress(dut, tb, 0, EXT_SRAM_BASE_ADDR)
+    await dma350.AdaSetDestAddress(dut, tb, 0, SRAM_0_BASE_ADDR)
+    await dma350.AdaSetTranSize(dut, tb, 0, transactions, transactions)
+    await dma350.AdaSetChControl(dut, tb, 0, dma350_regtype.TRANSIZE_type.bits128, 15, dma350_regtype.XYTYPE_type.cont, dma350_regtype.XYTYPE_type.dis, 0, 0, 0, 0, 0, 0, 0, 0)
+    await dma350.AdaSetIntrEn(dut, tb, 0, 0x1, 0x1, 0x0, 0x0, 0x0, 0x0, 0x0)
+    await dma350.AdaSetChDESTRANSCFG(dut, tb, 0, 0x4, 0x4, 0x0, 0x1, 0x0, 0xF)
+    await dma350.AdaSetChSRCTRANSCFG(dut, tb, 0, 0x4, 0x4, 0x0, 0x1, 0x0, 0xF)
+    await dma350.AdaSetChXADDRINC(dut, tb, 0, 0x1, 0x1)
+    await dma350.AdaGetIntrEn(dut, tb, 0)
+    tstart=cocotb.utils.get_sim_time('ns')
+    await dma350.AdaEnable(dut, tb, 0)
+    tb.log.info("DMA Transfer started")
+    ch_enabled = 1
+    while ch_enabled == 1:
+        ch_enabled = dut.u_DMA350.ch_enabled.value
+        await ClockCycles(dut.sys_clk, 1)
+    tb.log.info("DMA Transfer finished")
+    tend = cocotb.utils.get_sim_time('ns')
+    ch_stat = await dma350.AdaGetStatus(dut, tb, 0)
+    n_cycles = (tend-tstart)/(transactions)
+    tb.log.info("Tstart: " + str(tstart) + " Tend: " + str(tend))
+    tb.log.info("Average no of clocks per transaction = " + str(n_cycles))
+    bandwidth = 128*transactions/(tend-tstart)
+    tb.log.info("Bandwidth of DMA transfer = " + str(bandwidth) + " Gbps")
+
 

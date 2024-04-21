@@ -12,6 +12,42 @@
 
 include ./flows/makefile.simulate
 include ./make.cfg
+
+
+#-------------------------------------
+# - Commonly Overloaded Variables
+#-------------------------------------
+# Name of test directory - Default Test is Hello World
+TESTNAME   ?= hello
+
+# Simulator type (mti/vcs/xm)
+SIMULATOR   = mti
+
+# Is an accelerator subsystem present in the design?
+ACCELERATOR ?= yes
+
+# Is this for a backend ASIC flow?
+ASIC ?= no
+
+#-------------------------------------
+# - Directory Setups
+#-------------------------------------
+# Directory of Testcodes
+TESTCODES_DIR    := $(SOCLABS_EXP_SUBSYSTEM_TECH_DIR)/testcodes
+
+# Project System Directory
+FPGA_IMP_DIR     := $(SOCLABS_EXP_SUBSYSTEM_TECH_DIR)/imp/fpga
+
+# Directory to put simulation files
+EXP_SIM_TOP_DIR := $(SOCLABS_EXP_SUBSYSTEM_TECH_DIR)/simulate/sim
+EXP_SIM_DIR     := $(EXP_SIM_TOP_DIR)/$(TESTNAME)
+
+
+
+DESIGN_VC            ?= $(SOCLABS_EXP_SUBSYSTEM_TECH_DIR)/flist/expansion_subsystem.vc
+TBENCH_VC            ?= $(SOCLABS_EXP_SUBSYSTEM_TECH_DIR)/verif/testbench/logical/expansion_subsystem_tb.vc
+TB_TOP               ?= expansion_subsystem_tb
+
 build_dma350:
 	@$(DMA350_IP_LOGICAL_DIR)/generate --config ./socrates/DMA350/config/cfg_dma_axi.yaml --output ./logical/dma350/
 build_sie300_sram_ctrl:

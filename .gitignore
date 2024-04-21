@@ -6,6 +6,8 @@ logical/SMC
 logical/nic400_expansion_subsystem
 logical/shared
 
+simulate
+
 verif/cocotb/sim_build
 verif/cocotb/__pycache__
 verif/cocotb/*.vstf
