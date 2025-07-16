@@ -540,7 +540,7 @@ expansion_region u_expansion_region(
 );
 
 // SRAM 0 instantiation
-SRAM_wrapper u_EXP_SRAM_0(
+EXP_SRAM_wrapper u_EXP_SRAM_0(
     .ACLK(exp_clk),
     .ARESETn(expresetn),
     .AWVALID(AWVALID_AXI_EXP_SRAM_0),
@@ -594,7 +594,7 @@ SRAM_wrapper u_EXP_SRAM_0(
     .cfg_gate_resp(1'b0)
 );
 
-SRAM_wrapper u_EXP_SRAM_1(
+EXP_SRAM_wrapper u_EXP_SRAM_1(
     .ACLK(exp_clk),
     .ARESETn(expresetn),
     .AWVALID(AWVALID_AXI_EXP_SRAM_1),

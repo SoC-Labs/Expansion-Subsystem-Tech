@@ -12,7 +12,7 @@
 //  sie300_axi5_sram_ctrl_expansion_subsystem
 //  SRAM
 
-module SRAM_wrapper(
+module EXP_SRAM_wrapper(
     input  wire             ACLK,
     input  wire             ARESETn,
 
@@ -140,7 +140,7 @@ sie300_axi5_sram_ctrl_expansion_subsystem u_SMC(
     .memwen(memwen)
 );
 
-SRAM u_SRAM(
+EXP_SRAM u_SRAM(
     .clk(ACLK),
     .memaddr(memaddr),
     .memd(memd),

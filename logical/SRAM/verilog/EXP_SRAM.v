@@ -1,6 +1,6 @@
 
 
-module SRAM (
+module EXP_SRAM (
     input  wire           clk,
     input  wire [13:0]    memaddr,
     input  wire [127:0]   memd,
