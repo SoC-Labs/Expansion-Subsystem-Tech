@@ -15,7 +15,7 @@
       <WUSERWidth>0</WUSERWidth>
       <BUSERWidth>0</BUSERWidth>
       <RUSERWidth>0</RUSERWidth>
-      <GlobalIDWidth>5</GlobalIDWidth>
+      <GlobalIDWidth>10</GlobalIDWidth>
       <HierarchicalClockGating>true</HierarchicalClockGating>
       <ClockControllerImplementation>asynchronous</ClockControllerImplementation>
       <RSBCentralRing>true</RSBCentralRing>
@@ -79,7 +79,7 @@
         <AXI4SlaveProtocol>
           <AddressWidth>32</AddressWidth>
           <DataWidth>64</DataWidth>
-          <VIDWidth>1</VIDWidth>
+          <VIDWidth>7</VIDWidth>
           <MultiRegion>false</MultiRegion>
           <TrustZoneSlave>non_secure</TrustZoneSlave>
           <ReadAcceptance>4</ReadAcceptance>
@@ -189,9 +189,9 @@
           <IDWidth>0</IDWidth>
           <MultiRegion>false</MultiRegion>
           <TrustZoneMaster>non_secure</TrustZoneMaster>
-          <ReadIssuing>1</ReadIssuing>
-          <WriteIssuing>1</WriteIssuing>
-          <TotalIssuing>1</TotalIssuing>
+          <ReadIssuing>8</ReadIssuing>
+          <WriteIssuing>8</WriteIssuing>
+          <TotalIssuing>8</TotalIssuing>
           <MultiPorted>false</MultiPorted>
           <IDWidthReduction>true</IDWidthReduction>
           <OutputSignals>false</OutputSignals>
@@ -248,6 +248,61 @@
         <MemoryMapSource>
           <InterfaceRef>AXI_EXP_SS</InterfaceRef>
         </MemoryMapSource>
+        <MappedBlock>
+          <InterfaceRef>AXI_EXP_SRAM_0</InterfaceRef>
+          <Offset>1610612736</Offset>
+          <Range>262144</Range>
+          <Visibility>true</Visibility>
+          <Region>0</Region>
+        </MappedBlock>
+        <MappedBlock>
+          <InterfaceRef>AXI_EXP_SRAM_1</InterfaceRef>
+          <Offset>1610874880</Offset>
+          <Range>262144</Range>
+          <Visibility>true</Visibility>
+          <Region>0</Region>
+        </MappedBlock>
+        <MappedBlock>
+          <InterfaceRef>AXI_EXPANSION</InterfaceRef>
+          <Offset>1611137024</Offset>
+          <Range>262144</Range>
+          <Visibility>true</Visibility>
+        </MappedBlock>
+        <MappedBlock>
+          <InterfaceRef>APB_DMA</InterfaceRef>
+          <Offset>1611399168</Offset>
+          <Range>8192</Range>
+          <Visibility>true</Visibility>
+        </MappedBlock>
+        <MappedBlock>
+          <InterfaceRef>APB_EXP</InterfaceRef>
+          <Offset>1611407360</Offset>
+          <Range>4096</Range>
+          <Visibility>true</Visibility>
+        </MappedBlock>
+        <MappedBlock>
+          <InterfaceRef>AXI_EXP_SRAM_1</InterfaceRef>
+          <Offset>1745092608</Offset>
+          <Range>262144</Range>
+          <Visibility>true</Visibility>
+          <Region>1</Region>
+        </MappedBlock>
+        <MappedBlock>
+          <InterfaceRef>AXI_EXP_SRAM_0</InterfaceRef>
+          <Offset>1744830464</Offset>
+          <Range>262144</Range>
+          <Visibility>true</Visibility>
+          <Region>1</Region>
+        </MappedBlock>
+        <MappedBlock>
+          <InterfaceRef>AXI_SYS</InterfaceRef>
+          <Offset>0</Offset>
+          <Range>1048576</Range>
+          <Visibility>true</Visibility>
+        </MappedBlock>
+      </MemoryMap>
+      <MemoryMap>
+        <Name>DMA_MM</Name>
         <MemoryMapSource>
           <InterfaceRef>AXI_DMA_0</InterfaceRef>
         </MemoryMapSource>
@@ -390,7 +445,7 @@
         &lt;hcg_en&gt;true&lt;/hcg_en&gt;
         &lt;license_status&gt;unlicensed_nic&lt;/license_status&gt;
         &lt;periph_id3 def=&quot;true&quot;&gt;0&lt;/periph_id3&gt;
-        &lt;pl_id_width&gt;5&lt;/pl_id_width&gt;
+        &lt;pl_id_width&gt;10&lt;/pl_id_width&gt;
         &lt;qos_status&gt;false&lt;/qos_status&gt;
         &lt;rsb_arch_central_ring&gt;true&lt;/rsb_arch_central_ring&gt;
         &lt;ruser_width&gt;0&lt;/ruser_width&gt;
@@ -606,7 +661,7 @@
         &lt;token_prerequest def=&quot;true&quot;&gt;false&lt;/token_prerequest&gt;
         &lt;token_prerequest_bridge def=&quot;true&quot;&gt;false&lt;/token_prerequest_bridge&gt;
         &lt;trustzone&gt;nsec&lt;/trustzone&gt;
-        &lt;vid_width&gt;1&lt;/vid_width&gt;
+        &lt;vid_width&gt;7&lt;/vid_width&gt;
         &lt;vn_external&gt;none&lt;/vn_external&gt;
         &lt;vn_external_bridge&gt;none&lt;/vn_external_bridge&gt;
         &lt;x&gt;0&lt;/x&gt;
@@ -616,7 +671,7 @@
     &lt;/asib&gt;
     &lt;asib&gt;
         &lt;address_ranges&gt;
-            &lt;name&gt;mm0&lt;/name&gt;
+            &lt;name&gt;DMA_MM&lt;/name&gt;
             &lt;range&gt;
                 &lt;addr_max&gt;0x6003FFFF&lt;/addr_max&gt;
                 &lt;addr_min&gt;0x60000000&lt;/addr_min&gt;
@@ -808,7 +863,7 @@
     &lt;/asib&gt;
     &lt;asib&gt;
         &lt;address_ranges&gt;
-            &lt;name&gt;mm0&lt;/name&gt;
+            &lt;name&gt;DMA_MM&lt;/name&gt;
             &lt;range&gt;
                 &lt;addr_max&gt;0x6003FFFF&lt;/addr_max&gt;
                 &lt;addr_min&gt;0x60000000&lt;/addr_min&gt;
@@ -2398,9 +2453,9 @@
         &lt;dest&gt;external&lt;/dest&gt;
         &lt;dest_port&gt;AXI_EXPANSION&lt;/dest_port&gt;
         &lt;lock&gt;false&lt;/lock&gt;
-        &lt;out_reads&gt;1&lt;/out_reads&gt;
-        &lt;out_trans&gt;1&lt;/out_trans&gt;
-        &lt;out_writes&gt;1&lt;/out_writes&gt;
+        &lt;out_reads&gt;8&lt;/out_reads&gt;
+        &lt;out_trans&gt;8&lt;/out_trans&gt;
+        &lt;out_writes&gt;8&lt;/out_writes&gt;
         &lt;protocol&gt;axi4&lt;/protocol&gt;
         &lt;ruser&gt;false&lt;/ruser&gt;
         &lt;src&gt;AXI_EXPANSION&lt;/src&gt;
@@ -2503,9 +2558,9 @@
         &lt;dest&gt;AXI_EXPANSION&lt;/dest&gt;
         &lt;dest_port&gt;AXI_EXPANSION_s&lt;/dest_port&gt;
         &lt;lock&gt;false&lt;/lock&gt;
-        &lt;out_reads&gt;1&lt;/out_reads&gt;
-        &lt;out_trans&gt;1&lt;/out_trans&gt;
-        &lt;out_writes&gt;1&lt;/out_writes&gt;
+        &lt;out_reads&gt;8&lt;/out_reads&gt;
+        &lt;out_trans&gt;8&lt;/out_trans&gt;
+        &lt;out_writes&gt;8&lt;/out_writes&gt;
         &lt;protocol&gt;axi4&lt;/protocol&gt;
         &lt;src&gt;bm1&lt;/src&gt;
         &lt;src_port&gt;axi_m_0&lt;/src_port&gt;
@@ -2547,9 +2602,9 @@
         &lt;dest&gt;ib2&lt;/dest&gt;
         &lt;dest_port&gt;ib2_s&lt;/dest_port&gt;
         &lt;lock&gt;false&lt;/lock&gt;
-        &lt;out_reads def=&quot;true&quot;&gt;3&lt;/out_reads&gt;
-        &lt;out_trans&gt;6&lt;/out_trans&gt;
-        &lt;out_writes def=&quot;true&quot;&gt;3&lt;/out_writes&gt;
+        &lt;out_reads def=&quot;true&quot;&gt;4&lt;/out_reads&gt;
+        &lt;out_trans&gt;8&lt;/out_trans&gt;
+        &lt;out_writes def=&quot;true&quot;&gt;4&lt;/out_writes&gt;
         &lt;protocol&gt;axi4&lt;/protocol&gt;
         &lt;src&gt;bm0&lt;/src&gt;
         &lt;src_port&gt;axi_m_0&lt;/src_port&gt;
@@ -2558,9 +2613,9 @@
         &lt;dest&gt;bm1&lt;/dest&gt;
         &lt;dest_port&gt;axi_s_2&lt;/dest_port&gt;
         &lt;lock&gt;false&lt;/lock&gt;
-        &lt;out_reads def=&quot;true&quot;&gt;3&lt;/out_reads&gt;
-        &lt;out_trans&gt;6&lt;/out_trans&gt;
-        &lt;out_writes def=&quot;true&quot;&gt;3&lt;/out_writes&gt;
+        &lt;out_reads def=&quot;true&quot;&gt;4&lt;/out_reads&gt;
+        &lt;out_trans&gt;8&lt;/out_trans&gt;
+        &lt;out_writes def=&quot;true&quot;&gt;4&lt;/out_writes&gt;
         &lt;protocol&gt;axi4&lt;/protocol&gt;
         &lt;src&gt;ib2&lt;/src&gt;
         &lt;src_port&gt;ib2_m&lt;/src_port&gt;
@@ -2591,31 +2646,31 @@
         &lt;link&gt;
             &lt;slave_if&gt;
                 &lt;name&gt;AXI_EXP_SS&lt;/name&gt;
-                &lt;master_if&gt;APB_DMA&lt;parent&gt;apb_group0&lt;/parent&gt;
-                &lt;/master_if&gt;
-                &lt;master_if&gt;AXI_EXP_SRAM_0&lt;/master_if&gt;
-                &lt;master_if&gt;AXI_EXP_SRAM_1&lt;/master_if&gt;
-                &lt;master_if&gt;AXI_EXPANSION&lt;/master_if&gt;
-                &lt;master_if&gt;apb_group0&lt;/master_if&gt;
                 &lt;master_if&gt;APB_EXP&lt;parent&gt;apb_group0&lt;/parent&gt;
                 &lt;/master_if&gt;
+                &lt;master_if&gt;AXI_EXP_SRAM_1&lt;/master_if&gt;
+                &lt;master_if&gt;APB_DMA&lt;parent&gt;apb_group0&lt;/parent&gt;
+                &lt;/master_if&gt;
+                &lt;master_if&gt;AXI_EXPANSION&lt;/master_if&gt;
+                &lt;master_if&gt;AXI_EXP_SRAM_0&lt;/master_if&gt;
+                &lt;master_if&gt;apb_group0&lt;/master_if&gt;
             &lt;/slave_if&gt;
         &lt;/link&gt;
         &lt;link&gt;
             &lt;slave_if&gt;
                 &lt;name&gt;AXI_DMA_0&lt;/name&gt;
-                &lt;master_if&gt;AXI_EXP_SRAM_0&lt;/master_if&gt;
                 &lt;master_if&gt;AXI_EXP_SRAM_1&lt;/master_if&gt;
                 &lt;master_if&gt;AXI_EXPANSION&lt;/master_if&gt;
+                &lt;master_if&gt;AXI_EXP_SRAM_0&lt;/master_if&gt;
                 &lt;master_if&gt;AXI_SYS&lt;/master_if&gt;
             &lt;/slave_if&gt;
         &lt;/link&gt;
         &lt;link&gt;
             &lt;slave_if&gt;
                 &lt;name&gt;AXI_DMA_1&lt;/name&gt;
-                &lt;master_if&gt;AXI_EXP_SRAM_0&lt;/master_if&gt;
                 &lt;master_if&gt;AXI_EXP_SRAM_1&lt;/master_if&gt;
                 &lt;master_if&gt;AXI_EXPANSION&lt;/master_if&gt;
+                &lt;master_if&gt;AXI_EXP_SRAM_0&lt;/master_if&gt;
                 &lt;master_if&gt;AXI_SYS&lt;/master_if&gt;
             &lt;/slave_if&gt;
         &lt;/link&gt;

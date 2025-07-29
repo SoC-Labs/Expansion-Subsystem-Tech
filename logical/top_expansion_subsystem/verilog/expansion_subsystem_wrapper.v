@@ -34,7 +34,7 @@ module expansion_subsystem_wrapper(
     output wire         CACTIVE_CD_exp,
 
     // AXI Expansion input port 
-    input wire         AXI_EXP_SS_awid,
+    input wire  [6:0]  AXI_EXP_SS_awid,
     input wire  [31:0] AXI_EXP_SS_awaddr,
     input wire  [7:0]  AXI_EXP_SS_awlen,
     input wire  [2:0]  AXI_EXP_SS_awsize,
@@ -49,11 +49,11 @@ module expansion_subsystem_wrapper(
     input wire         AXI_EXP_SS_wlast,
     input wire         AXI_EXP_SS_wvalid,
     output wire        AXI_EXP_SS_wready,
-    output wire        AXI_EXP_SS_bid,
+    output wire [6:0]  AXI_EXP_SS_bid,
     output wire [1:0]  AXI_EXP_SS_bresp,
     output wire        AXI_EXP_SS_bvalid,
     input wire         AXI_EXP_SS_bready,
-    input wire         AXI_EXP_SS_arid,
+    input wire  [6:0]  AXI_EXP_SS_arid,
     input wire  [31:0] AXI_EXP_SS_araddr,
     input wire  [7:0]  AXI_EXP_SS_arlen,
     input wire  [2:0]  AXI_EXP_SS_arsize,
@@ -63,7 +63,7 @@ module expansion_subsystem_wrapper(
     input wire  [2:0]  AXI_EXP_SS_arprot,
     input wire         AXI_EXP_SS_arvalid,
     output wire        AXI_EXP_SS_arready,
-    output wire        AXI_EXP_SS_rid,
+    output wire [6:0]  AXI_EXP_SS_rid,
     output wire [63:0] AXI_EXP_SS_rdata,
     output wire [1:0]  AXI_EXP_SS_rresp,
     output wire        AXI_EXP_SS_rlast,
@@ -113,7 +113,7 @@ module expansion_subsystem_wrapper(
 );
 
 // Expansion region AXI wires
-wire [3:0]  AWID_AXI_EXPANSION;
+wire [8:0]  AWID_AXI_EXPANSION;
 wire [31:0] AWADDR_AXI_EXPANSION;
 wire [7:0]  AWLEN_AXI_EXPANSION;
 wire [2:0]  AWSIZE_AXI_EXPANSION;
@@ -128,11 +128,11 @@ wire [15:0] WSTRB_AXI_EXPANSION;
 wire        WLAST_AXI_EXPANSION;
 wire        WVALID_AXI_EXPANSION;
 wire        WREADY_AXI_EXPANSION;
-wire [3:0]  BID_AXI_EXPANSION;
+wire [8:0]  BID_AXI_EXPANSION;
 wire [1:0]  BRESP_AXI_EXPANSION;
 wire        BVALID_AXI_EXPANSION;
 wire        BREADY_AXI_EXPANSION;
-wire [3:0]  ARID_AXI_EXPANSION;
+wire [8:0]  ARID_AXI_EXPANSION;
 wire [31:0] ARADDR_AXI_EXPANSION;
 wire [7:0]  ARLEN_AXI_EXPANSION;
 wire [2:0]  ARSIZE_AXI_EXPANSION;
@@ -142,7 +142,7 @@ wire [3:0]  ARCACHE_AXI_EXPANSION;
 wire [2:0]  ARPROT_AXI_EXPANSION;
 wire        ARVALID_AXI_EXPANSION;
 wire        ARREADY_AXI_EXPANSION;
-wire [3:0]  RID_AXI_EXPANSION;
+wire [8:0]  RID_AXI_EXPANSION;
 wire [127:0] RDATA_AXI_EXPANSION;
 wire [1:0]  RRESP_AXI_EXPANSION;
 wire        RLAST_AXI_EXPANSION;
@@ -150,7 +150,7 @@ wire        RVALID_AXI_EXPANSION;
 wire        RREADY_AXI_EXPANSION;
 
 // SRAM 0 AXI wires
-wire [3:0]  AWID_AXI_EXP_SRAM_0;
+wire [8:0]  AWID_AXI_EXP_SRAM_0;
 wire [31:0] AWADDR_AXI_EXP_SRAM_0;
 wire [7:0]  AWLEN_AXI_EXP_SRAM_0;
 wire [2:0]  AWSIZE_AXI_EXP_SRAM_0;
@@ -165,11 +165,11 @@ wire [15:0] WSTRB_AXI_EXP_SRAM_0;
 wire        WLAST_AXI_EXP_SRAM_0;
 wire        WVALID_AXI_EXP_SRAM_0;
 wire        WREADY_AXI_EXP_SRAM_0;
-wire [3:0]  BID_AXI_EXP_SRAM_0;
+wire [8:0]  BID_AXI_EXP_SRAM_0;
 wire [1:0]  BRESP_AXI_EXP_SRAM_0;
 wire        BVALID_AXI_EXP_SRAM_0;
 wire        BREADY_AXI_EXP_SRAM_0;
-wire [3:0]  ARID_AXI_EXP_SRAM_0;
+wire [8:0]  ARID_AXI_EXP_SRAM_0;
 wire [31:0] ARADDR_AXI_EXP_SRAM_0;
 wire [7:0]  ARLEN_AXI_EXP_SRAM_0;
 wire [2:0]  ARSIZE_AXI_EXP_SRAM_0;
@@ -179,7 +179,7 @@ wire [3:0]  ARCACHE_AXI_EXP_SRAM_0;
 wire [2:0]  ARPROT_AXI_EXP_SRAM_0;
 wire        ARVALID_AXI_EXP_SRAM_0;
 wire        ARREADY_AXI_EXP_SRAM_0;
-wire [3:0]  RID_AXI_EXP_SRAM_0;
+wire [8:0]  RID_AXI_EXP_SRAM_0;
 wire [127:0] RDATA_AXI_EXP_SRAM_0;
 wire [1:0]  RRESP_AXI_EXP_SRAM_0;
 wire        RLAST_AXI_EXP_SRAM_0;
@@ -187,7 +187,7 @@ wire        RVALID_AXI_EXP_SRAM_0;
 wire        RREADY_AXI_EXP_SRAM_0;
 
 // SRAM 1 AXI wires
-wire [3:0]  AWID_AXI_EXP_SRAM_1;
+wire [8:0]  AWID_AXI_EXP_SRAM_1;
 wire [31:0] AWADDR_AXI_EXP_SRAM_1;
 wire [7:0]  AWLEN_AXI_EXP_SRAM_1;
 wire [2:0]  AWSIZE_AXI_EXP_SRAM_1;
@@ -202,11 +202,11 @@ wire [15:0] WSTRB_AXI_EXP_SRAM_1;
 wire        WLAST_AXI_EXP_SRAM_1;
 wire        WVALID_AXI_EXP_SRAM_1;
 wire        WREADY_AXI_EXP_SRAM_1;
-wire [3:0]  BID_AXI_EXP_SRAM_1;
+wire [8:0]  BID_AXI_EXP_SRAM_1;
 wire [1:0]  BRESP_AXI_EXP_SRAM_1;
 wire        BVALID_AXI_EXP_SRAM_1;
 wire        BREADY_AXI_EXP_SRAM_1;
-wire [3:0]  ARID_AXI_EXP_SRAM_1;
+wire [8:0]  ARID_AXI_EXP_SRAM_1;
 wire [31:0] ARADDR_AXI_EXP_SRAM_1;
 wire [7:0]  ARLEN_AXI_EXP_SRAM_1;
 wire [2:0]  ARSIZE_AXI_EXP_SRAM_1;
@@ -216,7 +216,7 @@ wire [3:0]  ARCACHE_AXI_EXP_SRAM_1;
 wire [2:0]  ARPROT_AXI_EXP_SRAM_1;
 wire        ARVALID_AXI_EXP_SRAM_1;
 wire        ARREADY_AXI_EXP_SRAM_1;
-wire [3:0]  RID_AXI_EXP_SRAM_1;
+wire [8:0]  RID_AXI_EXP_SRAM_1;
 wire [127:0] RDATA_AXI_EXP_SRAM_1;
 wire [1:0]  RRESP_AXI_EXP_SRAM_1;
 wire        RLAST_AXI_EXP_SRAM_1;

@@ -18,7 +18,7 @@ module EXP_SRAM_wrapper(
 
     input  wire             AWVALID,
     output wire             AWREADY,
-    input  wire [3:0]       AWID,
+    input  wire [8:0]       AWID,
     input  wire [31:0]      AWADDR,
     input  wire [7:0]       AWLEN,
     input  wire [2:0]       AWSIZE,
@@ -36,12 +36,12 @@ module EXP_SRAM_wrapper(
 
     output wire             BVALID,
     input  wire             BREADY,
-    output wire [3:0]       BID,
+    output wire [8:0]       BID,
     output wire [1:0]       BRESP,
     
     input  wire             ARVALID,
     output wire             ARREADY,
-    input  wire [3:0]       ARID,
+    input  wire [8:0]       ARID,
     input  wire [31:0]      ARADDR,
     input  wire [7:0]       ARLEN,
     input  wire [2:0]       ARSIZE,
@@ -52,7 +52,7 @@ module EXP_SRAM_wrapper(
     
     output wire             RVALID,
     input  wire             RREADY,
-    output wire [3:0]       RID,
+    output wire [8:0]       RID,
     output wire [127:0]     RDATA,
     output wire [1:0]       RRESP,
     output wire             RLAST,
