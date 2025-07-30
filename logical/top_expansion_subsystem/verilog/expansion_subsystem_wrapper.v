@@ -107,8 +107,10 @@ module expansion_subsystem_wrapper(
     input wire            AXI_SYS_rvalid,
     output wire           AXI_SYS_rready,
 
-    output wire [3:0]   irq_dma_channel,
-    output wire         irq_dma_comb_nonsec
+    output wire [3:0]     irq_dma_channel,
+    output wire           irq_dma_comb_nonsec,
+
+    output wire [2:0]     acc_irqs
 
 );
 
@@ -502,6 +504,7 @@ ada_top_sldma350 u_DMA350(
 expansion_region u_expansion_region(
     .clk(exp_clk),
     .resetn(expresetn),
+    
     .AWID_AXI_EXPANSION(AWID_AXI_EXPANSION),
     .AWADDR_AXI_EXPANSION(AWADDR_AXI_EXPANSION),
     .AWLEN_AXI_EXPANSION(AWLEN_AXI_EXPANSION),
@@ -536,7 +539,9 @@ expansion_region u_expansion_region(
     .RRESP_AXI_EXPANSION(RRESP_AXI_EXPANSION),
     .RLAST_AXI_EXPANSION(RLAST_AXI_EXPANSION),
     .RVALID_AXI_EXPANSION(RVALID_AXI_EXPANSION),
-    .RREADY_AXI_EXPANSION(RREADY_AXI_EXPANSION)
+    .RREADY_AXI_EXPANSION(RREADY_AXI_EXPANSION),
+
+    .acc_irqs(acc_irqs)
 );
 
 // SRAM 0 instantiation
